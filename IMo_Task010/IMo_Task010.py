@@ -26,16 +26,16 @@ class Store:
         for device in self.devices:
             if device.name == name:
                 return device
-            return None
+        return None
 
     def sell(self, name, count=1):
         device = self.find(name)
-        if device == None:
-            raise ValueError(f"Товара {device.name} нет в магазине")
+        if device is None:
+            raise ValueError(f"Товара {name} нет в магазине")
         elif count <= 0:
             raise ValueError("Количество для продажи должно быть положительным")
         elif device.quantity < count:
-            raise ValueError(f"{device.name}: в наличии только {device.quantity} шт.")
+            raise ValueError(f"{name}: в наличии только {device.quantity} шт.")
         
         device.quantity -= count
         return device.final_price() * count
@@ -48,11 +48,12 @@ class Store:
         return result
 
     def transfer(self, name, other):
-        device = self.device.find(name)
-        if device == None:
+        device = self.find(name)
+        if device is None:
             raise ValueError(f"Товара {name} нет в магазине")
+        
         other.add(device)
-        self.devices.remove(name)
+        self.devices.remove(device)
 
     def __str__(self):
         return f"{self.name}: товаров {len(self.devices)}"
@@ -104,3 +105,5 @@ def main():
     print(store_2)
     for device in store_2.devices:
         print(" ", device)
+
+main()
